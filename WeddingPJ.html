@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation: Pakorn & Nalin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- ใช้ฟอนต์ Serif หรูๆ สำหรับชื่อ และฟอนต์อ่านง่ายสำหรับเนื้อหา -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        wedding: {
+                            bg: '#FAF9F6', 
+                            gold: '#B69A6D',
+                            text: '#4A4A4A',
+                            sage: '#8F9779'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* อนิเมชั่นเบาๆ ตอนเปิดเว็บ */
+        .fade-in {
+            animation: fadeIn 2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        html { scroll-behavior: smooth; }
+        
+        /* CSS สำหรับลูกเล่นซองจดหมาย */
+        .envelope-wrapper { perspective: 1000px; }
+        .rotate-x-180 { 
+            transform: rotateX(180deg); 
+            z-index: 5 !important; 
+        }
+        #flap { transform-origin: top; transition: transform 0.8s ease-in-out; }
+        #letter { transition: transform 0.8s ease-in-out; }
+        #seal { transition: opacity 0.5s ease-in-out; }
+
+        /* ลายน้ำดอกไม้พื้นหลัง */
+        .floral-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 20c-5 0-10 5-10 10s5 10 10 10 10-5 10-10-5-10-10-10zm0 40c-15 0-20 10-20 15s5 5 10 5 10-5 10-10-5-10-10-10zm-30-20c0-5-5-10-10-10s-10 5-10 10 5 10 10 10 10-5 10-10zm60 0c0-5-5-10-10-10s-10 5-10 10 5 10 10 10 10-5 10-10z' fill='%23b69a6d' fill-opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        /* ขอบลูกไม้ */
+        .lace-border {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='20' viewBox='0 0 40 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10 a 10 10 0 0 1 20 0 a 10 10 0 0 1 20 0' fill='none' stroke='%23b69a6d' stroke-width='0.5' stroke-opacity='0.2'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+        }
+    </style>
+</head>
+<body class="bg-stone-200 text-wedding-text font-sans antialiased flex justify-center overflow-hidden">
+
+    <!-- หน้าซองจดหมาย (Envelope Overlay) -->
+    <div id="envelope-overlay" class="fixed inset-0 z-50 flex justify-center bg-stone-200 transition-opacity duration-1000">
+        <div class="w-full max-w-md bg-wedding-bg min-h-screen shadow-2xl flex flex-col items-center justify-center relative overflow-hidden">
+            
+            <!-- ลายน้ำดอกไม้ในซอง -->
+            <div class="absolute inset-0 floral-pattern pointer-events-none"></div>
+
+            <div class="text-center mb-12 relative z-10">
+                <p class="font-serif text-4xl text-wedding-gold mb-2">Pakorn & Nalin</p>
+                <p class="text-sm tracking-widest text-wedding-sage uppercase">Wedding Invitation</p>
+            </div>
+
+            <!-- ตัวซองจดหมาย -->
+            <div class="envelope-wrapper relative w-[288px] h-[192px] cursor-pointer transform transition-transform hover:scale-105 duration-300 z-10" onclick="openEnvelope()">
+                <div class="absolute inset-0 bg-[#a88d61] rounded shadow-inner"></div>
+                
+                <div id="letter" class="absolute inset-x-3 top-3 bottom-3 bg-white flex flex-col items-center pt-6 z-10 shadow-sm border border-stone-100 rounded-sm">
+                    <div class="w-12 h-[2px] bg-wedding-gold opacity-40 mb-3"></div>
+                    <p class="font-serif text-xl text-wedding-gold">P & N</p>
+                </div>
+
+                <div class="absolute bottom-0 left-0 w-full h-full z-20 pointer-events-none drop-shadow-md">
+                    <div class="absolute bottom-0 left-0 w-0 h-0 border-l-[144px] border-r-[144px] border-b-[110px] border-l-transparent border-r-transparent border-b-[#c4a97c]"></div>
+                    <div class="absolute top-0 left-0 w-0 h-0 border-t-[96px] border-b-[96px] border-l-[144px] border-t-transparent border-b-transparent border-l-[#be9f6a]"></div>
+                    <div class="absolute top-0 right-0 w-0 h-0 border-t-[96px] border-b-[96px] border-r-[144px] border-t-transparent border-b-transparent border-r-[#be9f6a]"></div>
+                </div>
+
+                <div id="flap" class="absolute top-0 left-0 w-0 h-0 border-l-[144px] border-r-[144px] border-t-[105px] border-l-transparent border-r-transparent border-t-[#B69A6D] z-30 drop-shadow-xl"></div>
+                
+                <div id="seal" class="absolute top-[105px] left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-red-900 rounded-full z-40 flex items-center justify-center shadow-lg border-[3px] border-red-950">
+                    <span class="text-white font-serif text-sm tracking-wider">P&N</span>
+                </div>
+            </div>
+
+            <button id="openBtn" onclick="openEnvelope()" class="mt-16 px-8 py-3 border border-wedding-gold text-wedding-gold rounded-full text-sm tracking-wide hover:bg-wedding-gold hover:text-white transition duration-300 animate-pulse relative z-10">
+                แตะเพื่อเปิดซอง
+            </button>
+        </div>
+    </div>
+
+    <!-- กรอบสำหรับจำลองหน้าจอมือถือ -->
+    <main class="w-full max-w-md bg-wedding-bg min-h-screen shadow-2xl relative overflow-x-hidden floral-pattern">
+
+    <!-- ลายลูกไม้ประดับด้านบนสุด -->
+    <div class="h-4 lace-border opacity-50"></div>
+
+    <!-- Section 1: หน้าปก (Cover) -->
+    <section class="min-h-screen flex flex-col items-center justify-center p-6 text-center relative overflow-hidden fade-in">
+        <!-- ลายดอกไม้ใหญ่แบบ Watermark -->
+        <div class="absolute -top-10 -right-10 text-wedding-gold opacity-[0.07]">
+            <i data-lucide="flower-2" class="w-64 h-64"></i>
+        </div>
+        <div class="absolute -bottom-20 -left-20 text-wedding-gold opacity-[0.07]">
+            <i data-lucide="leaf" class="w-80 h-80 rotate-45"></i>
+        </div>
+
+        <p class="text-sm tracking-widest uppercase mb-6 text-wedding-sage relative z-10">You are invited to the wedding of</p>
+        
+        <h1 class="font-serif text-6xl text-wedding-gold mb-4 relative z-10">
+            Pakorn<br><span class="text-4xl">&</span><br>Nalin
+        </h1>
+        
+        <p class="text-lg font-light mt-8 mb-2 relative z-10">ปกรณ์ & นลิน</p>
+        
+        <div class="w-12 h-[1px] bg-wedding-gold my-6 relative z-10"></div>
+        
+        <p class="text-xl font-light tracking-widest text-wedding-sage relative z-10">
+            14 . 02 . 2027
+        </p>
+
+        <a href="#details" class="absolute bottom-10 animate-bounce text-wedding-gold">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </a>
+    </section>
+
+    <!-- Section 2: รายละเอียดงาน (Details) -->
+    <section id="details" class="py-16 px-6 text-center fade-in relative">
+        <h2 class="font-serif text-4xl text-wedding-gold mb-10 text-center relative z-10">Schedule & Location</h2>
+        
+        <div class="grid grid-cols-1 gap-6 relative z-10">
+            <!-- กำหนดการ -->
+            <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-sm border border-stone-100">
+                <div class="flex justify-center mb-4 text-wedding-sage">
+                    <i data-lucide="clock" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl mb-6 font-medium">กำหนดการ</h3>
+                
+                <div class="space-y-4">
+                    <div class="relative w-full h-32 rounded-xl overflow-hidden shadow-sm">
+                        <img src="https://img2.pic.in.th/4Wed_Spec-Buff_Cable-_Ja_30-3-62-123.jpg.webp" alt="" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-2">
+                            <p class="text-xl font-medium tracking-wide">พิธีสงฆ์</p>
+                            <p class="text-sm font-light mt-1">07:09 น.</p>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-32 rounded-xl overflow-hidden shadow-sm">
+                        <img src="https://img1.pic.in.th/images/Gemini_Generated_Image_730k9o730k9o730k.png" alt="" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-2">
+                            <p class="text-xl font-medium tracking-wide">แห่ขันหมาก</p>
+                            <p class="text-sm font-light mt-1">09:09 น.</p>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-32 rounded-xl overflow-hidden shadow-sm">
+                        <img src="https://img2.pic.in.th/Gemini_Generated_Image_xvgmdxvgmdxvgmdx.png" alt="" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-2 text-center">
+                            <p class="text-lg font-medium tracking-wide leading-tight px-4">พิธีสู่ขอและพิธีปูเรียงสินสอด</p>
+                            <p class="text-sm font-light mt-1">09:30 น.</p>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-32 rounded-xl overflow-hidden shadow-sm">
+                        <img src="https://img2.pic.in.th/Gemini_Generated_Image_sdg4dksdg4dksdg4.png" alt="" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-2">
+                            <p class="text-xl font-medium tracking-wide">พิธีสวมแหวนหมั้น</p>
+                            <p class="text-sm font-light mt-1">10:09 น.</p>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-32 rounded-xl overflow-hidden shadow-sm">
+                        <img src="https://img2.pic.in.th/water-pouring-ceremony.webp" alt="" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-2">
+                            <p class="text-xl font-medium tracking-wide">พิธีรดน้ำสังข์</p>
+                            <p class="text-sm font-light mt-1">11:00 น.</p>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-32 rounded-xl overflow-hidden shadow-sm">
+                        <img src="https://images.pexels.com/photos/2253843/pexels-photo-2253843.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-2">
+                            <p class="text-xl font-medium tracking-wide">ร่วมรับประทานอาหาร</p>
+                            <p class="text-sm font-light mt-1">12:00 น.</p>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-32 rounded-xl overflow-hidden shadow-sm">
+                        <img src="https://images.pexels.com/photos/2959196/pexels-photo-2959196.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-2">
+                            <p class="text-xl font-medium tracking-wide">โยนช่อดอกไม้</p>
+                            <p class="text-sm font-light mt-1">13:30 น.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- สถานที่ -->
+            <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-sm border border-stone-100">
+                <div class="flex justify-center mb-4 text-wedding-sage">
+                    <i data-lucide="map-pin" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl mb-4 font-medium">สถานที่จัดงาน</h3>
+                <p class="text-sm font-light mb-4">
+                    The Glass House Venue<br>
+                    ห้อง Grand Ballroom ชั้น 1
+                </p>
+                <a href="#" class="inline-flex items-center gap-2 px-6 py-2 bg-wedding-sage text-white text-sm rounded-full hover:bg-opacity-90 transition mt-2">
+                    <i data-lucide="navigation" class="w-4 h-4"></i>
+                    เปิด Google Maps
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: รูปภาพพรีเวดดิ้ง (Gallery) -->
+    <section class="py-16 bg-white/50 backdrop-blur-sm relative">
+        <div class="absolute top-0 left-0 w-full h-2 lace-border opacity-30"></div>
+        <div class="px-6 relative z-10">
+            <h2 class="font-serif text-4xl text-wedding-gold mb-8 text-center">Gallery</h2>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="overflow-hidden rounded-lg shadow-sm h-48">
+                    <img src="https://img1.pic.in.th/images/-4d456be2166e8c5af.jpeg" alt="" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-sm h-48">
+                    <img src="https://img2.pic.in.th/-3189be37f64afb279.jpeg" alt="" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-sm h-48">
+                    <img src="https://img2.pic.in.th/-26c84107d58793541.jpeg" alt="" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-sm h-48">
+                    <img src="https://img2.pic.in.th/-196c785d21bc0783b.jpeg" alt="" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-sm h-48">
+                    <img src="https://img1.pic.in.th/images/9057d41628950ccf244c848e790bca53.jpeg" alt="" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-sm h-48">
+                    <img src="https://img1.pic.in.th/images/images15bcec12baaca7ec.jpeg" alt="" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-2 lace-border opacity-30 transform rotate-180"></div>
+    </section>
+
+    <!-- Section 4: ส่งความรักถึงเรา -->
+    <section class="py-20 px-6 text-center relative">
+        <h2 class="font-serif text-4xl text-wedding-gold mb-6 italic relative z-10 text-fade">หวังว่าจะได้เจอกันนะ!</h2>
+        <p class="font-light text-sm mb-10 text-stone-500 relative z-10">ส่งข้อความบอกเราหน่อยว่าอยากบอกอะไร<br>หรือจะแอบมาสปอยล์ชุดที่จะใส่มาก็ได้นะ</p>
+
+        <form id="rsvpForm" class="bg-white/90 backdrop-blur-md p-8 rounded-3xl shadow-sm border border-stone-100 text-left space-y-6 relative z-10">
+            <div>
+                <label class="block text-sm font-medium mb-3 text-wedding-gold uppercase tracking-widest">Message for us</label>
+                <textarea id="guestMsg" rows="5" placeholder="เขียนความในใจตรงนี้เลย... อย่าลืมลงชื่อนะจ๊ะ" class="w-full px-5 py-4 border border-stone-100 bg-stone-50 rounded-2xl focus:outline-none focus:border-wedding-gold focus:ring-1 focus:ring-wedding-gold transition duration-300"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 bg-wedding-gold text-white rounded-full hover:bg-opacity-90 transition shadow-lg font-medium tracking-wide">
+                ส่งความรักให้บ่าวสาว
+            </button>
+        </form>
+
+        <div class="absolute bottom-5 right-5 text-wedding-gold opacity-[0.05]">
+            <i data-lucide="flower" class="w-32 h-32"></i>
+        </div>
+    </section>
+
+    <footer class="py-8 text-center bg-stone-100/80 text-stone-400 text-xs relative">
+        <div class="absolute top-0 left-0 w-full h-1 lace-border opacity-20"></div>
+        <p>Created with ♥ for Pakorn & Nalin</p>
+    </footer>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // ฟังก์ชันเปิดซอง
+        function openEnvelope() {
+            document.getElementById('seal').style.opacity = '0';
+            document.getElementById('flap').classList.add('rotate-x-180');
+            
+            setTimeout(() => {
+                document.getElementById('letter').style.transform = 'translateY(-50px)';
+            }, 400);
+
+            setTimeout(() => {
+                const overlay = document.getElementById('envelope-overlay');
+                overlay.style.opacity = '0';
+                
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    document.body.classList.remove('overflow-hidden');
+                }, 1000);
+            }, 1200);
+        }
+
+        // ฟังก์ชันปิดซอง (ย้อนกลับแบบเนียนๆ)
+        function closeEnvelopeSequence() {
+            const overlay = document.getElementById('envelope-overlay');
+            const letter = document.getElementById('letter');
+            const flap = document.getElementById('flap');
+            const seal = document.getElementById('seal');
+
+            // 1. เลื่อนจอขึ้นบนสุด (ไปหาชื่อบ่าวสาว)
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // 2. หยุดหน้าชื่อบ่าวสาวก่อน 1 วินาที (รอ Scroll จบก่อนค่อยนับ)
+            setTimeout(() => {
+                // 3. แสดง Overlay กลับมา
+                overlay.style.display = 'flex';
+                document.body.classList.add('overflow-hidden');
+                
+                setTimeout(() => {
+                    overlay.style.opacity = '1';
+                }, 50);
+
+                // 4. ดึงการ์ดลงซอง
+                setTimeout(() => {
+                    letter.style.transform = 'translateY(0)';
+                    
+                    // 5. ปิดฝาซอง
+                    setTimeout(() => {
+                        flap.classList.remove('rotate-x-180');
+                        
+                        // 6. แปะตราประทับ
+                        setTimeout(() => {
+                            seal.style.opacity = '1';
+                        }, 800);
+                    }, 800);
+                }, 1000); // นี่คือ 1 วินาทีที่รอหน้าชื่อบ่าวสาว
+            }, 1000); // รอจังหวะ Smooth Scroll จบนิดนึง
+        }
+
+        // จัดการส่งฟอร์ม
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // เมื่อกดส่งปุ๊บ ให้เริ่ม Sequence ปิดซองเลย
+            closeEnvelopeSequence();
+            document.getElementById('rsvpForm').reset();
+        });
+    </script>
+</body>
+</html>
